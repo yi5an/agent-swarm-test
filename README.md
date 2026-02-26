@@ -123,7 +123,7 @@ tmux attach -t agent-add-power-function
 - ✅ 减法 (subtract)
 - ✅ 乘法 (multiply)
 - ✅ 除法 (divide)
-- ⏳ 幂运算 (power) - 待添加
+- ✅ 幂运算 (power)
 
 ## 🛠️ 开发
 
