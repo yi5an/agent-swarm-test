@@ -1,0 +1,10 @@
+{
+  "tasks": [],
+  "lastUpdated": null,
+  "settings": {
+    "maxConcurrentAgents": 4,
+    "maxRetryAttempts": 3,
+    "checkIntervalMinutes": 10,
+    "notificationChannel": "feishu"
+  }
+}

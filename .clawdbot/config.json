@@ -1,0 +1,60 @@
+{
+  "agentOrchestrator": {
+    "name": "OpenClaw",
+    "role": "orchestrator",
+    "context": {
+      "businessData": "./context/business/",
+      "meetingNotes": "./context/meetings/",
+      "decisions": "./context/decisions/"
+    }
+  },
+  "codingAgents": {
+    "claude-code": {
+      "enabled": true,
+      "model": "claude-opus-4.5",
+      "specialty": "frontend, git-operations",
+      "command": "claude --model claude-opus-4.5 --dangerously-skip-permissions"
+    },
+    "codex": {
+      "enabled": false,
+      "model": "git-5.3-codex",
+      "specialty": "backend, refactoring, complex-logic",
+      "command": "codex --model git-5.3-codex -t \"model:reasoning,offer=high\" --dangerously-bypass-approval-and-sandbox"
+    }
+  },
+  "codeReview": {
+    "enabled": true,
+    "reviewers": {
+      "claude-code": {
+        "enabled": true,
+        "priority": "medium"
+      },
+      "manual": {
+        "enabled": true,
+        "required": true
+      }
+    }
+  },
+  "notifications": {
+    "feishu": {
+      "enabled": true,
+      "webhook": "",
+      "notifyOn": {
+        "prReady": true,
+        "ciFailed": true,
+        "agentFailed": true,
+        "taskCompleted": true
+      }
+    }
+  },
+  "worktree": {
+    "baseDir": "./worktrees",
+    "branchPrefix": "feat/",
+    "autoCleanup": true
+  },
+  "monitoring": {
+    "checkInterval": 600000,
+    "autoRestart": true,
+    "maxRestarts": 3
+  }
+}
